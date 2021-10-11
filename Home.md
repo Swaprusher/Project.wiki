@@ -1,1 +1,1 @@
-Welcome to the Registration wiki!
+Welcome to the SwapRusher GitHub.
