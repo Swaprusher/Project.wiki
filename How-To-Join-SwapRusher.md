@@ -59,12 +59,13 @@ npm install on their deployment server for AMS (Address Management Server)
 
 Download this [example_of_rpcserver.zip](https://swaprusher.com/Github/example_of_rpcserver.zip) and deploy on MS (Address Management Server)
 
-Change Credential of the bitcoin core
-
 in this file rpc_methods.js they must change the credential for bitcoin core
 
 ![](https://swaprusher.com/Github/Scr8.png)
 
+_Remember to change Credential of the bitcoin core_
+
+![](https://swaprusher.com/Github/Scr13.png)
 
 ***
 ## Client Side Authentication Step
