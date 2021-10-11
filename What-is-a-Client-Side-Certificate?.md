@@ -1,0 +1,3 @@
+A client-side certificate is a transport-layer authentication mechanism; it can be used to verify a user before the application layer. In terms of a web app, it happens at the “S” of “HTTPS”: the client is authenticated when the TLS handshake occurrs, and not at the HTTP layer that is tunneled over the secure connection.
+
+The Wikipedia article on TLS explains it better than I ever could. But the important thing to understand is that when done right, your application can assume that the information it’s receiving is coming from someone who’s already authenticated. In my case, the application doesn’t care about that: we’re just using it to ensure only devices I allow may access the application.
