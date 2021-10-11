@@ -1,4 +1,4 @@
-Welcome to the Registration Guide.
+
 ## Registration
 
 Go to [Swaprusher Sign up](https://admin.swaprusher.com/sign-up)
