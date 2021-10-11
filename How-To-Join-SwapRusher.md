@@ -10,9 +10,11 @@ once you sign up proceed to Swaprusher Dashboard.
 Go to Swarprusher [Setting](https://admin.swaprusher.com/pages/settings)
 
 Select The **Blockchain Tab** 
+
 ![](https://swaprusher.com/Github/Blockchaintab.png)
 
 How To Generate Main wallet address: 
+
 ![](https://swaprusher.com/Github/Mainwallet.png)
 
 You can use [Metamask](https://metamask.com) or any other Ethereum wallet address.
@@ -66,14 +68,36 @@ in this file rpc_methods.js they must change the credential for bitcoin core
 
 ***
 ## Client Side Authentication Step
-What is a Client-Side Certificate?
-
-
-
-
-We will use Client-Side Certificate Authentication with nginx config
-
+[What is a client side certification?](https://github.com/Swaprusher/Registration/wiki/What-is-a-Client-Side-Certificate%3F)
 
 ## How To Generate User Certificate
 
 ![](https://swaprusher.com/Github/Scr9.png)
+
+_**We will use Client-Side Certificate Authentication with nginx config**_
+
+Example to Generate
+
+Command: `openssl genrsa -out user.key 4096`
+
+![](https://swaprusher.com/Github/Scr10.png)
+
+Command: `openssl req -new -key user.key -out user.csr`
+
+![](https://swaprusher.com/Github/Scr11.png)
+
+Command: `partylikemeog@og1:~/user_cert$ cat user.key `
+
+![](https://swaprusher.com/Github/Scr12.png)
+
+open in notepad user.key and put in User Key
+Copy and paste at
+
+![](https://swaprusher.com/Github/Userkey.png)
+
+open in notepad user.crt and put in User Certificate
+Copy and paste at
+
+![](https://swaprusher.com/Github/UserCertificate.png)
+
+
