@@ -83,9 +83,13 @@ Command: `openssl genrsa -out user.key 4096`
 
 ![](https://swaprusher.com/Github/Scr10.png)
 
+***
+
 Command: `openssl req -new -key user.key -out user.csr`
 
 ![](https://swaprusher.com/Github/Scr11.png)
+
+***
 
 Command: `partylikemeog@og1:~/user_cert$ cat user.key `
 
@@ -96,9 +100,15 @@ Copy and paste at
 
 ![](https://swaprusher.com/Github/Userkey.png)
 
+
+
 open in notepad user.crt and put in User Certificate
 Copy and paste at
 
+
+
 ![](https://swaprusher.com/Github/UserCertificate.png)
+
+
 
 Then Press SAVE. Everything is Complete, Please wait for us to verify.
