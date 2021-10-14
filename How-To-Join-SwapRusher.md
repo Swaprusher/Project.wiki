@@ -15,7 +15,7 @@ Select The **Blockchain Tab**
 
 How To Generate Main wallet address: 
 
-![](https://swaprusher.com/Github/Mainwallet.png)
+![](https://swaprusher.com/Github/Mainwallet1.png)
 
 You can use [Metamask](https://metamask.com) or any other Ethereum wallet address.
 
@@ -45,7 +45,7 @@ You can use any SSL provider for generate SSL for the domain.
 ## How to setup AMS Server:
 
 For this part:
-![](https://swaprusher.com/Github/Scr7.png)
+![](https://swaprusher.com/Github/Scr77.png)
 
 Before installation you will need to have nodejs setup. 
 
