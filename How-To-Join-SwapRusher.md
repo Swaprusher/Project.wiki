@@ -24,6 +24,27 @@ Go to metamask select **Network** then choose **Custom RPC**
 
 ![](https://swaprusher.com/Github/metamaskselectnetwork.png)
 
+Next step is to install Nginx or any other Web Server as desire.
+Example we will use Nginx as a Web Server.
+
+## How to install Nginx
+
+For RHEL/CentOS 
+`yum -y install nginx`
+ 
+For Ubuntu/Debian 
+`apt -y install nginx`
+
+## SSL Configuration for domain.
+
+You can use any SSL provider for generate SSL and configurate the server.
+
+
+
+***
+
+
+
 ## Custom RPC Setting:
 
 ![](https://swaprusher.com/Github/Scr5.png)
