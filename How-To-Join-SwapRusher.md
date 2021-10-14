@@ -37,15 +37,84 @@ For Ubuntu/Debian
 
 ## SSL Configuration for domain.
 
-You can use any SSL provider for generate SSL and configurate the server.
+You can use any SSL provider for generate SSL for the domain.
 
 
 
 ***
+## How to setup AMS Server:
+
+For this part:
+![](https://swaprusher.com/Github/Scr7.png)
+
+Before installation you will need to have nodejs setup. 
+
+You can refer here to download [NodeJs](https://nodejs.org/en/download/).  
+Prefer Version 16.
+
+For RHEL/CentOS  
+`curl -fsSL https://rpm.nodesource.com/setup_16.x | sudo bash -`
+
+Ubuntu/Debian 
+`sudo apt install -y curl`
+`curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -`
+
+You will need AMS Server Script to join SwapRusher network.
+
+Download this File [example_of_amsserver.zip](https://swaprusher.com/Github/example_of_amsserver.zip) and launch installation.
+
+**How to Install:**
+
+_Example of bash script of installation_
+
+`# create folder for server`
+
+`mkdir amsserver`
+
+`cd amsserver`
+
+`# download`
+
+`wget https://swaprusher.com/Github/example_of_amsserver.zip`
+
+`#unpack`
+
+`unzip example_of_amsserver.zip`
+
+`npm install`
 
 
+once you done installation, You will need bitcoin core install on server
 
-## Custom RPC Setting:
+Example how to start Bitcoin Core:
+
+`bitcoind -datadir=/Data/bitcoin/wallet/ -rpcuser=rpc -rpcpassword=2sjjwjbBYwbwvvueiriti`
+
+once Bitcoin Core launch, you will need to  change the credential for connect to the bitcoin core RPC.
+
+in this file rpc_methods.js they must change the credential for bitcoin core
+
+![](https://swaprusher.com/Github/Scr8.png)
+
+_Remember to change Credential of the bitcoin core_
+
+![](https://swaprusher.com/Github/Scr13.png)
+
+After change the credential, you are good to start.
+
+How to start AMS Server
+
+`node server.js`
+
+for autorun we recommend used PM2 (https://pm2.keymetrics.io/)
+
+***
+
+## How To Receive SRBTC
+
+We will use Metamask as an example.
+
+## Custom Network Config ON Metamask:
 
 ![](https://swaprusher.com/Github/Scr5.png)
 
@@ -61,7 +130,7 @@ Block Explorer URL: https://explorer.swaprusher.com
 
 
 ***
-Once the Custom RPC setting complete, 
+Once the Metamask config is complete, 
 
 Copy the address from clipboard
 
@@ -73,22 +142,10 @@ and paste to Swaprusher Main Wallet
 
 
 ***
-## How to setup RPC Server Integration
-![](https://swaprusher.com/Github/Scr7.png)
-
-npm install on their deployment server for AMS (Address Management Server)
-
-Download this [example_of_rpcserver.zip](https://swaprusher.com/Github/example_of_rpcserver.zip) and deploy on MS (Address Management Server)
-
-in this file rpc_methods.js they must change the credential for bitcoin core
-
-![](https://swaprusher.com/Github/Scr8.png)
-
-_Remember to change Credential of the bitcoin core_
-
-![](https://swaprusher.com/Github/Scr13.png)
 
 ***
+For security reason we use client SSL Certificate Authentication to connect out AMS Network.
+
 ## Client Side Authentication Step
 [What is a client side certification?](https://github.com/Swaprusher/Registration/wiki/What-is-a-Client-Side-Certificate%3F)
 
@@ -132,4 +189,48 @@ Copy and paste at
 
 
 
-Then Press SAVE. Everything is Complete, Please wait for us to verify.
+Then Press SAVE. Everything is Complete, To check everything is setup correctly
+this is the Example of Nginx Server Config.
+
+
+
+  server {
+        
+        listen [::]:443 ssl ipv6only=on; # managed by Certbot
+        listen 443 ssl; # managed by Certbot
+
+        ssl_certificate /etc/letsencrypt/live/ domain.com /fullchain.pem; # managed by Certbot
+        ssl_certificate_key /etc/letsencrypt/live/ domain.com /privkey.pem; # managed by Certbot
+
+        include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+
+        ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+        ssl_client_certificate /etc/nginx/ssl/ca.crt;
+        ssl_verify_client optional;
+
+        root /var/www/html;
+
+        index index.html index.htm index.nginx-debian.html;
+        
+        server_name domain.com ; # managed by Certbot
+
+
+        location /rpc {
+        
+                if ($ssl_client_verify != SUCCESS) {
+                        return 403;
+                }
+                
+                proxy_set_header   X-Forwarded-For $remote_addr;
+                proxy_set_header   Host $http_host;
+                proxy_pass         http://localhost:3000;
+        }
+
+        location / {
+                # First attempt to serve request as file, then
+                # as directory, then fall back to displaying a 404.
+                try_files $uri $uri/ =404;
+        }
+
+   }
+
