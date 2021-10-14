@@ -67,22 +67,16 @@ Download this File [example_of_amsserver.zip](https://swaprusher.com/Github/exam
 
 _Example of bash script of installation_
 
-`# create folder for server`
-
-`mkdir amsserver`
-
-`cd amsserver`
-
-`# download`
-
-`wget https://swaprusher.com/Github/example_of_amsserver.zip`
-
-`#unpack`
-
-`unzip example_of_amsserver.zip`
-
-`npm install`
-
+```
+# create folder for server
+mkdir amsserver
+cd amsserver
+# download
+wget https://swaprusher.com/Github/example_of_amsserver.zip
+#unpack
+unzip example_of_amsserver.zip
+npm install
+```
 
 once you done installation, You will need bitcoin core install on server
 
@@ -193,7 +187,7 @@ Then Press SAVE. Everything is Complete, To check everything is setup correctly
 this is the Example of Nginx Server Config.
 
 
-
+```
   server {
         
         listen [::]:443 ssl ipv6only=on; # managed by Certbot
@@ -234,3 +228,4 @@ this is the Example of Nginx Server Config.
 
    }
 
+```
