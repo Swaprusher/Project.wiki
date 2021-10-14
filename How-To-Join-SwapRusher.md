@@ -47,7 +47,7 @@ Copy the address from clipboard
 
 and paste to Swaprusher Main Wallet 
 
-![](https://swaprusher.com/Github/Scr6.png)
+![](https://swaprusher.com/Github/Scr66.png)
 
 ***
 
