@@ -1,11 +1,11 @@
 
 ## Registration
 
-Go to [Swaprusher Sign up](https://admin.swaprusher.com/sign-up)
+Go to [Swaprusher Sign up]
 
 once you sign up proceed to Swaprusher Dashboard.
 
-Go to Swarprusher [Setting](https://admin.swaprusher.com/pages/settings)
+Go to Swarprusher [Setting]
 
 Select The **Blockchain Tab** 
 
@@ -15,7 +15,7 @@ Select The **Blockchain Tab**
 
 ![](https://swaprusher.com/Github/Mainwallet1.png)
 
-You can use [Metamask](https://metamask.com) or any other Ethereum wallet address.
+You can use [Metamask] or any other Ethereum wallet address.
 
 We will user metamask as an example.
 Go to metamask select **Network** then choose **Custom RPC**
