@@ -5,4 +5,4 @@ Bitcoin RPC is synonymous with JSON-RPC in my opinion, although JSON-RPC itself 
 
 Bitcoin RPC is used by authenticated clients to connect to a running instance of bitcoind. The clients issue commands to send transactions, get status, and a variety of other purposes.
 
-The Bitcoin RPC commands are on the [wiki](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list).
+
