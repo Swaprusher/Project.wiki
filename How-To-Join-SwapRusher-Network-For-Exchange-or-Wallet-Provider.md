@@ -80,7 +80,6 @@ For this part:
 
 Before installation you will need to have nodejs setup. 
 
-You can refer here to download [NodeJs](https://nodejs.org/en/download/).  
 Prefer Version 16.
 
 For RHEL/CentOS  
@@ -131,8 +130,7 @@ How to start AMS Server
 
 `node server.js`
 
-for autorun we recommend used PM2 (https://pm2.keymetrics.io/)
-
+for autorun we recommend used PM2 
 ***
 For security reason we use client SSL Certificate Authentication to connect out AMS Network.
 
